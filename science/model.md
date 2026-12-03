@@ -10,10 +10,10 @@ The path register consists of two qubits, with basis labels $`(a,b)\in\{0,1\}^2`
 U_{ab}=(iY)^b(iX)^a.
 ```
 
-These gates give the four bath unitaries $`I,iY,iX,iZ`$ in path order. The bath starts in $`\rho_v=(I+v_xX+v_yY+v_zZ)/2`$ for $`\|v\|_2\le1`$. We trace it out and write the path channel as $`\mathcal E_v(M)=C_v\circ M`$, with $`\circ`$ the entrywise product. In fact,
+These gates give the four bath unitaries $`I,iY,iX,iZ`$ in path order. The bath starts in $`\rho_v=(I+v_xX+v_yY+v_zZ)/2`$ for $`\|v\|_2\le1`$. We trace it out and write the path channel as $`\mathcal{E}_v(M)=C_v\circ M`$, with $`\circ`$ the entrywise product. In fact,
 
 ```math
-(C_v)_{jk}=\operatorname{Tr}(U_j\rho_v U_k^\dagger),
+(C_v)_{jk}=\mathrm{Tr}(U_j\rho_v U_k^\dagger),
 \qquad
 C_v=I+v_x A+v_y B+v_z D,
 \qquad
@@ -24,7 +24,7 @@ The first identity follows by applying the joint unitary to $`|j\rangle\langle k
 
 ## Classical phase models
 
-The principal comparison class $`\mathcal R`$ draws an arbitrary joint classical phase vector $`z=(z_{00},z_{01},z_{10},z_{11})`$ with $`|z_j|=1`$, and applies the phase unitary $`\operatorname{diag}(z)`$. The distribution is independent of the path input and can correlate all four phases. Its Schur matrices are precisely convex mixtures of $`zz^\dagger`$. A Schur channel with any mixed-unitary representation has a representation of this form. Indeed, a unitary in the mixture must fix every basis ray, since the mixture sends each basis projector to itself and these outputs are pure.
+The principal comparison class $`\mathcal{R}`$ draws an arbitrary joint classical phase vector $`z=(z_{00},z_{01},z_{10},z_{11})`$ with $`|z_j|=1`$, and applies the phase unitary $`\mathrm{diag}(z)`$. The distribution is independent of the path input and can correlate all four phases. Its Schur matrices are precisely convex mixtures of $`zz^\dagger`$. A Schur channel with any mixed-unitary representation has a representation of this form. Indeed, a unitary in the mixture must fix every basis ray, since the mixture sends each basis projector to itself and these outputs are pure.
 
 A narrower comparator adds one random phase in each window. Its phase vectors factor as $`(1,e^{i\alpha},e^{i\beta},e^{i(\alpha+\beta)})`$ up to a common phase. The random variables may be correlated. Membership for this comparator and for the arbitrary joint model are different physical questions. We use unhalved diamond norm throughout.
 

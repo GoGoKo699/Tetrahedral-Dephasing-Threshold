@@ -1,0 +1,42 @@
+# Tetrahedral Dephasing Threshold
+
+A two-path-qubit, one-bath-qubit model of four-path dephasing. The central
+results classify classical phase simulability and give an optimal readout.
+
+Canonical entrypoints:
+- README.md: scientific results, reading routes and reproduction.
+- science/model.md: path order, bath unitaries, matrix convention, comparator
+  classes and scope.
+- science/phase_geometry.md: monomial twirl, analytic support in every
+  direction, threshold simulation and additive phase disk.
+- science/witness.md: unhalved diamond equality, local feed-forward test and
+  exact fixed-probe comparison of local readout orders.
+- science/finite_data.md: confidence and fresh-bath minimax bound, observable
+  certificate and pulse error budget.
+- science/universal.md: arbitrary four-path mixing bounds, tight-frame result
+  and dual optimization.
+- references/RELATED_WORK.md: closest earlier results and attribution.
+- verification/README.md: run commands and the extent of the checks.
+- verification/run_all.py: standard-library finite checks.
+
+Learning:
+- learning/MILESTONES.md is the canonical M01–M30 map, with 12 background and
+  18 narrative milestones.
+- learning/WATROUS_BRIDGE.md ties the selected 2018 textbook to the model and
+  its project-specific proof steps.
+
+Keep these distinctions when explaining the results:
+- The ideal bath is fresh across independent shots and shared between the two
+  controlled pulses within a shot. The witness needs path access only.
+- The main classical class permits arbitrary correlations across all four
+  phase entries. The additive model imposes factorization on each draw.
+- The binary optimal witness assumes a specified separating normal. The
+  unknown-polarization test uses three separate Pauli observables.
+- The order-of-measurement bound concerns the fixed product input and the
+  nearest ideal phase channel pair.
+- The sharp sqrt(3)/2 polarization is for the balanced ray; the arbitrary
+  polarization region is the convex body in science/phase_geometry.md.
+- The worst-case complete-dephasing weight is known exactly on tight
+  rank-two correlations. The general four-path result gives an interval.
+- Finite computations check concrete identities. The linked proofs provide
+  the universal claims. The textbook supports the learning route.
