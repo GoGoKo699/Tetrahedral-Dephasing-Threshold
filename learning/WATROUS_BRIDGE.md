@@ -24,7 +24,9 @@ The [30-milestone map](MILESTONES.md) develops the full argument. The bridge bel
 | Schur product and its matrix in §4.1.3 | $`\mathcal{E}_v(H)=C_v\odot H`$, with $`\odot`$ denoting multiplication entry by entry in the path basis. |
 | Conjugation by a diagonal unitary | A phase vector $`z=(z_j)_j`$ with $`\lvert z_j\rvert=1`$ gives the Schur matrix $`zz^\dagger`$. |
 | Binary effect $`\mu(1)`$ | $`P_n=(I_4+n_x A+n_y B+n_z D)/2`$, where $`A=Y\otimes I`$, $`B=Z\otimes Y`$, $`D=X\otimes Y`$. |
-| Completely bounded trace norm $`\lvert\!\lvert\!\lvert\cdot\rvert\!\rvert\!\rvert_1`$ | The unhalved diamond norm $`\|\cdot\|_\diamond`$. In an equal-prior comparison between two specified channels, the best success probability is $`1/2+\|\mathcal{E}-\mathcal{F}\|_\diamond/4`$. |
+| Completely bounded trace norm | The unhalved diamond norm used throughout this project. |
+
+For two specified channels with equal prior probabilities, the best success probability is $`1/2+\|\mathcal{E}-\mathcal{F}\|_\diamond/4`$.
 
 ## From overlaps to a convex body
 
