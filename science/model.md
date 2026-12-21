@@ -13,11 +13,11 @@ U_{ab}=(iY)^b(iX)^a.
 These gates give the four bath unitaries $`I,iY,iX,iZ`$ in path order. The bath starts in $`\rho_v=(I+v_xX+v_yY+v_zZ)/2`$ for $`\|v\|_2\le1`$. We trace it out and write the path channel as $`\mathcal{E}_v(M)=C_v\circ M`$, with $`\circ`$ the entrywise product. In fact,
 
 ```math
-(C_v)_{jk}=\mathrm{Tr}(U_j\rho_v U_k^\dagger),
-\qquad
-C_v=I+v_x A+v_y B+v_z D,
-\qquad
-(A,B,D)=(Y\otimes I,Z\otimes Y,X\otimes Y).
+\begin{aligned}
+(C_v)_{jk}&=\mathrm{Tr}(U_j\rho_v U_k^\dagger),\\
+C_v&=I+v_x A+v_y B+v_z D,\\
+(A,B,D)&=(Y\otimes I,Z\otimes Y,X\otimes Y).
+\end{aligned}
 ```
 
 The first identity follows by applying the joint unitary to $`|j\rangle\langle k|\otimes\rho_v`$. The second follows from Pauli multiplication. For example $`(C_v)_{00,01}=-iv_y`$, $`(C_v)_{00,10}=-iv_x`$, and $`(C_v)_{00,11}=-iv_z`$. The three system matrices satisfy $`AB=iD`$ and its cyclic versions, and each squares to the identity. Thus the eigenvalues of $`C_v`$ are $`1+\|v\|_2`$ and $`1-\|v\|_2`$, each twice. The output on $`|+\rangle|+\rangle`$ is $`C_v/4`$.
