@@ -67,7 +67,7 @@ q_i=\frac{1-h_i}{H_i}>0.
 The plane through three distinct unit vectors cannot be tangent to the unit sphere, so $`h_i\lt1`$. Take a unit spinor $`\psi_i`$ along the **inward** direction $`-n_i`$. The vector
 
 ```math
-v=\sqrt{\frac{2}{1-h_i}}\,U\psi_i
+v=\sqrt{2/(1-h_i)}\,U\psi_i
 ```
 
 is in the kernel of $`S`$. By the qubit identity $`2|\langle u_j|\psi_i\rangle|^2=1-n_i\cdot x_j`$, its squared moduli are $`(1-n_i\cdot x_j)/(1-h_i)`$. The three face coordinates already have unit modulus. The remaining coordinate has modulus $`\sqrt{1+1/q_i}`$. Replace just that entry by its phase. Since $`Sv=0`$, the quadratic form on the resulting flat vector $`z^{(i)}`$ depends on a single diagonal entry.
