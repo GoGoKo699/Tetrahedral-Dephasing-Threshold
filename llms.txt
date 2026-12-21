@@ -1,7 +1,8 @@
 # Tetrahedral Dephasing Threshold
 
-A two-path-qubit, one-bath-qubit model of four-path dephasing. The central
-results classify classical phase simulability and give an optimal readout.
+The least complete-dephasing weight guaranteeing a classical phase mixture
+for every four-path Schur channel is 1 − √3/2. A one-qubit bath realizes the
+unique worst case up to phases and path permutations.
 
 Canonical entrypoints:
 - README.md: scientific results, reading routes and reproduction.
@@ -13,8 +14,9 @@ Canonical entrypoints:
   exact fixed-probe comparison of local readout orders.
 - science/finite_data.md: confidence and fresh-bath minimax bound, observable
   certificate and pulse error budget.
-- science/universal.md: arbitrary four-path mixing bounds, tight-frame result
-  and dual optimization.
+- science/universal.md: sharp universal weight, support-test duality,
+  inward face normals, equality classification and a direct outward-normal
+  sampler with a separate noise guarantee.
 - references/RELATED_WORK.md: closest earlier results and attribution.
 - verification/README.md: run commands and the extent of the checks.
 - verification/run_all.py: standard-library finite checks.
@@ -36,7 +38,10 @@ Keep these distinctions when explaining the results:
   nearest ideal phase channel pair.
 - The sharp sqrt(3)/2 polarization is for the balanced ray; the arbitrary
   polarization region is the convex body in science/phase_geometry.md.
-- The worst-case complete-dephasing weight is known exactly on tight
-  rank-two correlations. The general four-path result gives an interval.
+- The universal threshold covers every positive unit-diagonal correlation.
+  Clipping a coordinate produces a phase vector for each test. It does
+  not supply one simulator for every test simultaneously. The direct sampler
+  uses an extreme decomposition at weight 1/4. The balanced example has
+  an explicit four-setting sampler at the sharp weight.
 - Finite computations check concrete identities. The linked proofs provide
   the universal claims. The textbook supports the learning route.

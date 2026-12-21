@@ -1,75 +1,183 @@
-# Mixing an arbitrary four-path dephasing channel
+# How much dephasing makes every four-path channel classical?
 
-Consider a Schur channel on four paths with correlation matrix $`C`$, so $`C\succeq 0`$ and $`C_{ii}=1`$. Complete dephasing has correlation matrix $`I_4`$. Define $`\lambda_4`$ as the least weight of complete dephasing that makes every four-path Schur channel a mixture of diagonal phase unitaries. The bounds are
+A four-path Schur channel multiplies each input entry by the corresponding entry of a complex positive semidefinite matrix $`C`$ with unit diagonal. Mixing it with complete dephasing with probability $`\lambda`$ leaves the populations intact and multiplies every off-diagonal coherence by the visibility $`1-\lambda`$.
+
+**Theorem.** The least mixing weight that guarantees a classical phase simulation for **every** such channel is
 
 ```math
-1-\frac{\sqrt{3}}{2}\ \le\ \lambda_4\ \le\ \frac14.
+\lambda_4=1-\frac{\sqrt{3}}{2}\approx 0.133975.
 ```
 
-The [tetrahedral channel](phase_geometry.md) attains the lower endpoint for its particular ray. The upper bound applies to arbitrary four-path correlations, including channels outside the controlled-pulse model. The exact universal value within this interval remains open here.
+The only channels requiring the full weight have rank-two Gram matrices whose four qubit rays form a regular Bloch tetrahedron. They are all equivalent up to rephasing and permuting the paths. In particular, [two controlled rotations on one pure bath qubit](model.md) already realize a worst case.
 
-## Sharp value for tight qubit frames
+The simulator draws a joint vector of four phases independently of the input and applies the corresponding diagonal unitary. It can correlate the four phases arbitrarily. Equality of Schur matrices gives the same channel even on inputs entangled with a reference. This theorem concerns a single terminal channel. The [local readout and distance formula](witness.md) use the additional structure of the controlled pulses.
 
-The tetrahedral threshold is worst-case over the entire rank-two tight-frame class $`C^2=2C`$. In that class the Gram spinors satisfy $`\sum_i|u_i\rangle\langle u_i|=2I_2`$. Thus their unit Bloch vectors sum to zero. Put $`a=(x_1+x_2)/2`$, $`b=(x_1+x_3)/2`$ and $`c=(x_1+x_4)/2`$. The four vectors are then
+The proof below establishes existence at the sharp weight. It also explains why a [direct sampler](#a-direct-sampler-at-higher-noise) based on the same faces gives a different guarantee.
+
+## From a channel to a support test
+
+Let $`\mathcal{E}_4`$ be the complex positive semidefinite matrices with unit diagonal, and put
 
 ```math
-a+b+c,\qquad a-b-c,\qquad -a+b-c,\qquad -a-b+c.
+\mathcal{F}_4=\mathrm{conv}\{zz^\dagger:|z_j|=1\}.
 ```
 
-Subtracting their unit-norm equations shows that $`a,b,c`$ are pairwise orthogonal. In a right-handed qubit frame these four points are the images of one Bloch vector under the identity and the three Pauli conjugations. Zero components are allowed by completing the orthogonal axes. The controlled-pulse convention takes the transpose of the marker Gram matrix. Transposition, diagonal phase conjugation and permutation all preserve the set of phase mixtures and fix $`I_4`$. Therefore the [exact pulse-family body](phase_geometry.md) applies to all these tight correlations. Its largest centered ball has radius $`\sqrt3/2`$, and the tetrahedral ray attains this boundary. Any four-path correlation that requires more mixing must lie outside the tight-frame class.
+These compact convex sets are the allowed Schur matrices and the classically simulable ones, respectively. Complete dephasing has matrix $`I_4\in\mathcal{F}_4`$, obtained by independent fair signs. Write $`\lambda(C)`$ for the smallest $`\lambda\in[0,1]`$ such that $`(1-\lambda)C+\lambda I_4\in\mathcal{F}_4`$. Convexity gives simulation for every larger weight.
 
-## Construct a simulator from a qubit frame
-
-It suffices to handle extreme correlation matrices. Every such matrix has rank at most two. Indeed, write $`C=UU^\dagger`$ with $`r`$ linearly independent columns. A nonzero Hermitian $`r\times r`$ matrix $`B`$ with $`\mathrm{diag}(UBU^\dagger)=0`$ exists when $`r^2>4`$. For sufficiently small $`\epsilon>0`$, the distinct correlation matrices $`U(I\pm\epsilon B)U^\dagger`$ then average to $`C`$. A rank-one extreme already gives a single phase vector.
-
-For a rank-two matrix, take unit vectors $`u_i\in\mathbb C^2`$ with $`C_{ij}=\langle u_i|u_j\rangle`$. Let $`x_i\in\mathbb R^3`$ be the unit Bloch vector of $`u_i`$ and let $`T=\mathrm{conv}\{x_i\}`$. Write $`h_T(n)=\max_i x_i\cdot n`$. If $`T`$ is a tetrahedron of positive volume, choose each outward unit face normal $`n_f`$ with weight $`p_f`$ equal to its face area divided by the total surface area. Then
+For a nonzero Hermitian test $`H`$ with zero diagonal, let $`h_E(H)`$ and $`h_F(H)`$ be the maxima of $`\mathrm{Tr}(HX)`$ over the two sets. These tests cover all support directions because diagonal terms contribute constants. Also $`h_E(H)>0`$, as $`I_4+tH`$ is feasible for sufficiently small positive $`t`$. Separation of compact convex sets gives
 
 ```math
-\sum_f p_f n_f=0,\qquad
-\sum_f p_f h_T(n_f)=r,
+\lambda_4=\sup_{C\in\mathcal{E}_4}\lambda(C)
+=\sup_H \left(1-\frac{h_F(H)}{h_E(H)}\right).
 ```
 
-where $`r`$ is the inradius of $`T`$. The first identity is the flux of a constant vector field through the closed surface. For the second, let $`c`$ be the incenter. Each supporting plane obeys $`h_T(n_f)=c\cdot n_f+r`$. For a degenerate $`T`$, take the two opposite unit normals of a containing plane with weight $`1/2`$ each. The same identities then hold with $`r=0`$.
+Indeed, at visibility $`\alpha`$ the largest test score of any noisy channel is $`\alpha h_E(H)`$. Every such channel is simulable exactly when this is at most $`h_F(H)`$ for every test.
 
-For each face direction, choose a unit spinor $`\psi_f`$ with Bloch vector $`n_f`$, and set $`t_f=1+h_T(n_f)`$. The simulator draws $`f`$ with probability $`p_f t_f/(1+r)`$, omitting zero terms. Conditional on $`f`$, draw four independent unit phases $`z_i`$ with means
+Scale the test so that $`h_E(H)=1`$. The semidefinite dual minimizes $`\sum_i y_i`$ over real $`y`$ subject to
 
 ```math
-m_i(f)=\frac{\sqrt{2}\langle u_i|\psi_f\rangle}{\sqrt{t_f}}.
+S=\mathrm{Diag}(y)-H\succeq 0.
 ```
 
-These means have modulus at most one because $`2|\langle u_i|\psi_f\rangle|^2=1+x_i\cdot n_f\le t_f`$. For instance, use the phase of the desired mean and its negative with probabilities $`(1\pm |m_i(f)|)/2`$. Apply the diagonal unitary with entries $`z_i`$. Since $`\sum_f p_f|\psi_f\rangle\langle\psi_f|=I_2/2`$, its phase correlations obey
+The primal maximization has the strictly feasible point $`I_4`$ and the dual is feasible for sufficiently large constant $`y_i`$. [Strong duality and complementary slackness](../learning/WATROUS_BRIDGE.md#the-dual-test-for-four-paths) give an optimum with $`\mathrm{Tr}S=1`$ and $`SX=0`$ for **every** maximizing $`X`$. In fact $`\mathrm{Tr}(SX)=0`$ for each, and both factors are positive semidefinite. On the phase vectors we therefore have
 
 ```math
-\mathbb E[z_i\overline z_j]
-=\frac{1}{1+r}\sum_f 2p_f\langle u_i|\psi_f\rangle\langle\psi_f|u_j\rangle
-=\frac{C_{ij}}{1+r}\qquad (i\ne j).
+1-h_F(H)=\min_{|z_j|=1}z^\dagger S z.
 ```
 
-When $`t_f=0`$, the corresponding overlaps are all zero, so the formula includes the omitted term correctly. The diagonal correlations are one on every draw. The simulator therefore produces $`I_4+(C-I_4)/(1+r)`$ exactly.
+We need one low-cost phase vector for each test. The vector may depend on the test. This reverses the perspective of the [balanced example](phase_geometry.md#the-sharp-polarization-and-a-boundary-simulator), where one fixed direction witnesses the need for noise. [Earlier work on the phase hull](../references/RELATED_WORK.md#the-uniform-mixing-problem) gives that same lower bound.
 
-For a tetrahedron with vertices on the unit sphere, $`r\le1/3`$. To see this, use the positive barycentric weights $`a_i=r/H_i`$ of the incenter, where $`H_i`$ is the altitude from $`x_i`$ to its opposite face. The component of $`x_i-c`$ perpendicular to that face has magnitude $`H_i-r`$. Consequently,
+## Why a tetrahedron appears
+
+Choose an extreme maximizing matrix $`C`$. This is possible because the maximizers form a face of the compact set $`\mathcal{E}_4`$. Write $`C=UU^\dagger`$ with $`d`$ independent columns and rows $`\langle u_i|`$ of norm one. Then $`SU=0`$.
+
+The map $`B\mapsto\mathrm{diag}(UBU^\dagger)`$ on Hermitian $`d\times d`$ matrices is injective. Otherwise a nonzero kernel element would give two distinct feasible matrices $`U(I_d\pm tB)U^\dagger`$ averaging to $`C`$ for small positive $`t`$. Dimension counting gives $`d^2\le4`$. For $`d=1`$, $`C`$ already comes from a phase vector, so the cost vanishes.
+
+For $`d=2`$, write $`|u_i\rangle\langle u_i|=(I_2+x_i\cdot\sigma)/2`$. Testing $`B=b_0 I_2+b\cdot\sigma`$ gives the four real numbers $`b_0+b\cdot x_i`$. Injectivity means the unit Bloch vectors $`x_i`$ are affinely independent. They span a tetrahedron of positive volume. No centering or tight-frame assumption is needed.
+
+## Clip one coordinate
+
+Index each face by its opposite vertex. Let $`n_i`$ be its outward unit normal, $`h_i=n_i\cdot x_j`$ for any $`j\ne i`$, and set
 
 ```math
+H_i=h_i-n_i\cdot x_i>0,\qquad
+q_i=\frac{1-h_i}{H_i}>0.
+```
+
+The plane through three distinct unit vectors cannot be tangent to the unit sphere, so $`h_i\lt1`$. Take a unit spinor $`\psi_i`$ along the **inward** direction $`-n_i`$. The vector
+
+```math
+v=\sqrt{2/(1-h_i)}\,U\psi_i
+```
+
+is in the kernel of $`S`$. By the qubit identity $`2|\langle u_j|\psi_i\rangle|^2=1-n_i\cdot x_j`$, its squared moduli are $`(1-n_i\cdot x_j)/(1-h_i)`$. The three face coordinates already have unit modulus. The remaining coordinate has modulus $`\sqrt{1+1/q_i}`$. Replace just that entry by its phase. Since $`Sv=0`$, the quadratic form on the resulting flat vector $`z^{(i)}`$ depends on a single diagonal entry.
+
+```math
+\begin{aligned}
+(z^{(i)})^\dagger S z^{(i)}
+&=S_{ii}\left(\sqrt{1+1/q_i}-1\right)^2\\
+&=\frac{S_{ii}}{f(q_i)},\\
+f(q)&=q\left(\sqrt q+\sqrt{1+q}\right)^2.
+\end{aligned}
+```
+
+Average the four costs with weights proportional to $`f(q_i)`$. Since $`\sum_i S_{ii}=1`$,
+
+```math
+1-h_F(H)\le\min_i\frac{S_{ii}}{f(q_i)}
+\le\frac{1}{\sum_i f(q_i)}.
+```
+
+## Control the four face distances
+
+The barycentric coordinate of a point $`x`$ at vertex $`i`$ is $`(h_i-n_i\cdot x)/H_i`$. These affine functions sum to one everywhere, as they do at the four vertices. Evaluating at the origin gives $`\sum_i h_i/H_i=1`$ even when some terms are negative. At the incenter $`c`$, the coordinates are $`a_i=r/H_i`$ with $`r`$ the inradius. Consequently
+
+```math
+\sum_i q_i=\frac1r-1.
+```
+
+For completeness, project $`x_i-c`$ onto $`n_i`$. Its projected length is $`H_i-r`$. Using $`\sum_i a_i x_i=c`$ and unit vertex lengths gives
+
+```math
+\begin{aligned}
 1-\|c\|_2^2
-=\sum_i a_i\|x_i-c\|_2^2
-\ \ge\ r^2\sum_i a_i(a_i^{-1}-1)^2
-=r^2\left(\sum_i a_i^{-1}-7\right)
-\ \ge\ 9r^2 .
+&=\sum_i a_i\|x_i-c\|_2^2\\
+&\ge\sum_i a_i(H_i-r)^2\\
+&=r^2\left(\sum_i a_i^{-1}-7\right)\\
+&\ge 9r^2.
+\end{aligned}
 ```
 
-The last inequality uses $`\sum_i a_i=1`$. Every rank-two extreme therefore admits visibility $`1/(1+r)\ge3/4`$. Add complete dephasing to reduce each visibility to the common value $`3/4`$, then mix over a convex decomposition of $`C`$ into extreme matrices. All draws count and there is no postselection.
+The last line uses $`\sum_i a_i^{-1}\ge16`$ by Cauchy–Schwarz. Hence $`r\le1/3`$. Equality requires $`c=0`$, every $`a_i=1/4`$, and equality in each projection. Then $`n_i=-x_i`$ and $`h_i=1/3`$, so all distinct pairs have dot product $`-1/3`$.
 
-## Exact optimization for the remaining gap
-
-Use $`\mathcal{E}_4=\{C\succeq0:\mathrm{diag} C=\mathbf1\}`$ and $`\mathcal{F}_4=\mathrm{conv}\{zz^\dagger:|z_i|=1\}`$. The universal threshold is the least dilation toward $`I_4`$ carrying $`\mathcal{E}_4`$ into $`\mathcal{F}_4`$. Its dual form is
+Thus the average $`q_i`$ is at least $`1/2`$. The function $`f`$ is increasing and strictly convex for $`q>0`$, as seen from its factors and
 
 ```math
-\lambda_4
-=\sup_{\substack{S\succeq0,\ \mathrm{Tr}S=1\\
-                  SC=0\ \text{for some } C\in\mathcal{E}_4}}
-  \ \min_{|z_i|=1} z^\dagger S z .
+f''(q)=4+\frac{8q^2+12q+3}{2\sqrt q(1+q)^{3/2}}.
 ```
 
-To derive it, compare the two support functions for each nonzero Hermitian test $`H`$ with zero diagonal. The support of $`\mathcal{E}_4`$ has the primal objective $`\max_{C\in\mathcal{E}_4}\mathrm{Tr}(HC)`$ and the dual objective $`\min_y\sum_i y_i`$ subject to $`S=\mathrm{Diag}(y)-H\succeq0`$. Strict primal feasibility gives equality, and any optimal primal and dual pair obeys $`SC=0`$. The support of $`\mathcal{F}_4`$ is $`\mathrm{Tr}S-\min_z z^\dagger S z`$, so the required weight on the completely dephasing term is $`\min_z z^\dagger Sz/\mathrm{Tr}S`$ for this test. Conversely, an admissible $`S`$ gives such a test via $`H=\mathrm{Diag}(\mathrm{diag}S)-S`$ and is a dual optimum by $`SC=0`$. The exposed optimal face has an extreme correlation matrix of rank at most two. A rank-one optimum gives zero gap, so only rank-two optima and dual slack of rank at most two matter for a positive gap.
+By Jensen’s inequality, $`\sum_i f(q_i)\ge4f(1/2)`$. Substitution gives
 
-The complex phase hull and its semidefinite liftings are established objects. The face-normal simulator is a sufficient construction for this specific mixing problem. This account makes no priority claim for the constant $`1/4`$ and the bound does not settle the conjectured tetrahedral optimum. [Sinjorgo, Sotirov and Anjos, *Cuts and semidefinite liftings for the complex cut polytope*](https://arxiv.org/abs/2402.04731) · [Harris et al., *Schur multipliers and mixed unitary maps*](https://arxiv.org/abs/1807.06491)
+```math
+1-h_F(H)\le \frac1{4f(1/2)}
+=1-\frac{\sqrt3}{2}.
+```
+
+This holds for every test, so every channel at visibility $`\sqrt3/2`$ belongs to $`\mathcal{F}_4`$. Compactness and finite-dimensional convexity guarantee a finite phase mixture. Finding the four test-dependent vectors above does not by itself give that mixture for a specified input matrix.
+
+## Sharpness and all equality cases
+
+In the [balanced pulse model](phase_geometry.md#the-sharp-polarization-and-a-boundary-simulator), full polarization gives $`C_*=I_4+(A+B+D)/\sqrt3`$. Mixing with $`I_4`$ scales the polarization by the visibility. The maximal simulable visibility is exactly $`\sqrt3/2`$, so the bound is sharp. The matrix $`C_*`$ has rank two and every off-diagonal squared modulus equals $`1/3`$. By the qubit overlap formula $`|\langle u_i|u_j\rangle|^2=(1+x_i\cdot x_j)/2`$, its rays form a regular tetrahedron.
+
+All such tetrahedra are related by proper rotations after a possible relabeling, since exchanging two vertices reverses orientation. A proper rotation lifts to a common qubit unitary, which preserves the Gram matrix. Choices of spinor phases give diagonal unitary conjugations. These and permutations preserve both phase simulation and complete dephasing.
+
+To rule out other maximizers, take **any** $`X`$ requiring the full weight. Its noisy image at visibility $`\alpha=\sqrt3/2`$ lies on the relative boundary of $`\mathcal{F}_4`$ in the unit-diagonal affine space. An interior point would allow slightly higher visibility. A supporting test $`H`$, normalized as above, obeys
+
+```math
+\alpha\le h_F(H)=\alpha\,\mathrm{Tr}(HX)\le\alpha.
+```
+
+So $`X`$ maximizes the same test over $`\mathcal{E}_4`$, and the entire upper-bound argument is tight. Its extreme maximizer $`C=UU^\dagger`$ must have a regular tetrahedron by the inradius equality. All $`q_i=1/2`$ and the minimum of the four clipping costs equals their average. Hence $`S_{ii}=1/4`$ for every $`i`$.
+
+The regular rays sum to $`2I_2`$ as projectors, so $`P=C/2`$ is a rank-two projection. Let $`Q=I_4-P`$. Since $`SC=0`$, the slack is supported on $`Q`$. Factor $`2Q=VV^\dagger`$ with two columns. Its diagonal is one and its off-diagonal entries are the negatives of those of $`C`$. Thus the rows of $`V`$ also give regular tetrahedral rays. Their four projectors span the Hermitian two-by-two matrices, by the affine independence argument above.
+
+Every Hermitian matrix supported on $`Q`$ has the form $`VBV^\dagger`$, so its diagonal determines it uniquely. The matrix $`Q/2`$ has the required diagonal. It follows that $`S=Q/2`$ and its kernel is exactly the range of $`P`$. Now $`SX=0`$ forces $`X=URU^\dagger`$ for a Hermitian $`R`$. The unit diagonal and the same injectivity for $`U`$ force $`R=I_2`$. This proves $`X=C`$, including when the original candidate was not assumed extreme.
+
+## Recognizing the pulse family
+
+For a rank-two tight frame $`C^2=2C`$, the spinor projectors sum to $`2I_2`$, so $`\sum_i x_i=0`$. Put $`a=(x_1+x_2)/2`$, $`b=(x_1+x_3)/2`$ and $`c=(x_1+x_4)/2`$. The four points are
+
+```math
+a+b+c,\quad a-b-c,\quad -a+b-c,\quad -a-b+c.
+```
+
+Subtracting the equal squared lengths shows that $`a,b,c`$ are pairwise orthogonal. Choose a right-handed coordinate system along these lines, completing missing directions if necessary. The four points are the images of one Bloch vector under the identity and three Pauli conjugations. The pulse model transposes the marker Gram matrix. Transposition preserves the phase hull by complex conjugation of each phase vector. Thus [pulse-family membership](phase_geometry.md) also decides simulation on this tight-frame class, after the corresponding phase changes and path permutations.
+
+## A direct sampler at higher noise
+
+For a supplied qubit frame there is a simple construction using the **outward** normals. It gives visibility $`1/(1+r)\ge3/4`$. The balanced channel has its own [four-setting sampler at the sharp threshold](phase_geometry.md#the-sharp-polarization-and-a-boundary-simulator).
+
+For a nondegenerate tetrahedron let $`p_i`$ be the area of face $`i`$ divided by total surface area. The flux of a constant field through the closed surface gives $`\sum_i p_i n_i=0`$. Since $`h_i=n_i\cdot c+r`$, we have $`\sum_i p_i h_i=r`$. For a coplanar frame, use the two opposite normals of a containing plane with weights $`1/2`$, taking $`h_i`$ to be the common projection onto each normal and $`r=0`$. This includes lower-dimensional frames.
+
+For each direction choose a spinor $`\phi_i`$ along $`n_i`$, and set $`t_i=1+h_i`$. Draw $`i`$ with probability $`p_i t_i/(1+r)`$, skipping zero terms. Conditional on $`i`$, draw four independent unit phases with means
+
+```math
+m_j(i)=\sqrt{2/t_i}\,\langle u_j|\phi_i\rangle.
+```
+
+The means have modulus at most one because $`1+x_j\cdot n_i\le t_i`$. Take the phase of the mean or its negative with probabilities $`(1\pm |m_j(i)|)/2`$, choosing any reference phase for a zero mean. Apply the resulting diagonal unitary. Since $`\sum_i p_i|\phi_i\rangle\langle\phi_i|=I_2/2`$, for $`j\ne k`$ the correlations are
+
+```math
+\begin{aligned}
+\mathbb E[z_j\overline z_k]
+&=\frac{2}{1+r}\sum_i p_i
+\langle u_j|\phi_i\rangle\langle\phi_i|u_k\rangle\\
+&=\frac{C_{jk}}{1+r}.
+\end{aligned}
+```
+
+Omitted terms have zero overlaps. Every draw gives unit diagonal. This uses at most four directions and four binary phase choices, with no postselection.
+
+For a general matrix, first decompose it into extreme points. This can be done by taking a nonzero kernel perturbation from the rank argument and extending in each direction until $`I_d+tB`$ is singular. Such a $`B`$ must be indefinite because the rows span and all its row expectations vanish. Mix the lower-rank endpoints to recover the original point and repeat until the diagonal map is injective. Injectivity suffices for extremality because any positive summands must be supported on the same range. Rank-one terms supply their own phases. Reduce each visibility to $`3/4`$ by further mixing with complete dephasing, then sample according to the decomposition. This gives the explicit universal weight $`1/4`$. No efficiency guarantee for exact preprocessing or a general sampler at the smaller sharp weight is assumed.
+
+[Channel model](model.md) · [Related results](../references/RELATED_WORK.md) · [Reproduction](../verification/README.md)

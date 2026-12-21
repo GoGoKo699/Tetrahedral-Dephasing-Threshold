@@ -13,11 +13,11 @@ U_{ab}=(iY)^b(iX)^a.
 These gates give the four bath unitaries $`I,iY,iX,iZ`$ in path order. The bath starts in $`\rho_v=(I+v_xX+v_yY+v_zZ)/2`$ for $`\|v\|_2\le1`$. We trace it out and write the path channel as $`\mathcal{E}_v(M)=C_v\circ M`$, with $`\circ`$ the entrywise product. In fact,
 
 ```math
-(C_v)_{jk}=\mathrm{Tr}(U_j\rho_v U_k^\dagger),
-\qquad
-C_v=I+v_x A+v_y B+v_z D,
-\qquad
-(A,B,D)=(Y\otimes I,Z\otimes Y,X\otimes Y).
+\begin{aligned}
+(C_v)_{jk}&=\mathrm{Tr}(U_j\rho_v U_k^\dagger),\\
+C_v&=I+v_x A+v_y B+v_z D,\\
+(A,B,D)&=(Y\otimes I,Z\otimes Y,X\otimes Y).
+\end{aligned}
 ```
 
 The first identity follows by applying the joint unitary to $`|j\rangle\langle k|\otimes\rho_v`$. The second follows from Pauli multiplication. For example $`(C_v)_{00,01}=-iv_y`$, $`(C_v)_{00,10}=-iv_x`$, and $`(C_v)_{00,11}=-iv_z`$. The three system matrices satisfy $`AB=iD`$ and its cyclic versions, and each squares to the identity. Thus the eigenvalues of $`C_v`$ are $`1+\|v\|_2`$ and $`1-\|v\|_2`$, each twice. The output on $`|+\rangle|+\rangle`$ is $`C_v/4`$.
@@ -34,6 +34,6 @@ A narrower comparator adds one random phase in each window. Its phase vectors fa
 
 **Operational distance.** The [closest-classical distance](witness.md) in unhalved diamond norm is the Euclidean distance from $`v`$ to $`K`$. One product input and two local system readouts, with one feed-forward bit, attain its witness for a fixed outside direction. The probe has no bath access. When the polarization is unknown, the [finite-data protocol](finite_data.md) uses three product-measurement settings and attains the minimax order in gap and confidence for the stated fresh-bath model.
 
-**Four-path channels.** Outside the two-rotation family, there is an elementary [universal simulation bound](universal.md): adding a weight of $`1/4`$ of complete dephasing suffices for every four-path Schur channel. The tetrahedral slice requires at least $`1-\sqrt3/2`$ in the worst case. The exact worst-case weight between these bounds remains open here.
+**All four-path channels.** Mixing any four-path Schur channel with complete dephasing at weight $`1-\sqrt3/2`$ guarantees an exact joint phase model. Only regular tetrahedral Gram matrices require this much, up to path permutation and rephasing. The [universal proof](universal.md) covers asymmetric frames and higher ranks. The [direct sampler](universal.md#a-direct-sampler-at-higher-noise) attains a universal weight of $`1/4`$ from a frame decomposition. On the balanced ray, the four-setting sampler attains the sharp weight itself.
 
 The controlled rotations need a calibrated bath axis or an error budget. This model concerns the reduced channel at a fixed readout time. It neither infers an environment Hamiltonian from one test nor assumes that a classical simulator for the terminal channel reproduces intermediate interventions.
