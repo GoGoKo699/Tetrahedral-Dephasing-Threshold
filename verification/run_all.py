@@ -2,7 +2,7 @@
 
 from cmath import exp, phase
 from itertools import product
-from math import acos, asin, atan2, cos, pi, sin, sqrt
+from math import acos, asin, atan2, cos, isfinite, pi, sin, sqrt
 from random import Random
 
 
@@ -41,7 +41,7 @@ def flat_expectation(m, flat):
 
 
 def close(value, expected):
-    if abs(value - expected) > TOL:
+    if not isfinite(abs(value - expected)) or abs(value - expected) > TOL:
         raise AssertionError(f"{value!r} != {expected!r}")
 
 
@@ -78,9 +78,10 @@ def density(v):
 
 def spinor(v):
     x, y, z = v
-    top = sqrt(max(0, (1 + z) / 2))
-    if top < TOL:
-        return (0, 1)
+    if z < 0:
+        bottom = sqrt((1 - z) / 2)
+        return ((x - 1j * y) / (2 * bottom), bottom)
+    top = sqrt((1 + z) / 2)
     return (top, (x + 1j * y) / (2 * top))
 
 
@@ -160,7 +161,7 @@ def minus_matrix(a, b):
     return tuple(tuple(x - y for x, y in zip(r1, r2)) for r1, r2 in zip(a, b))
 
 
-def verify_frame(points):
+def face_data(points):
     normals, areas = [], []
     for i, opposite in enumerate(points):
         a, b, c = (p for j, p in enumerate(points) if j != i)
@@ -176,6 +177,11 @@ def verify_frame(points):
     radius = dot(p, heights)
     if radius > 1 / 3 + TOL:
         raise AssertionError("Frame violated the inradius bound")
+    return p, normals, heights, radius
+
+
+def verify_sampler(points, data):
+    p, normals, heights, radius = data
     frame = tuple(spinor(x) for x in points)
     recovered = [[0j] * 4 for _ in range(4)]
     for weight, n, h in zip(p, normals, heights):
@@ -197,6 +203,77 @@ def verify_frame(points):
     matrix_close(recovered, expected)
 
 
+def kernel_projection(frame):
+    """Return I - U(U*U)^(-1)U* with U's rows the four bras."""
+    u = adjoint(tuple(zip(*frame)))
+    (a, b), (c, d) = multiply(adjoint(u), u)
+    inv = scaled(1 / (a * d - b * c), ((d, -b), (-c, a)))
+    q = minus_matrix(tensor(I, I), multiply(multiply(u, inv), adjoint(u)))
+    matrix_close(multiply(q, q), q)
+    matrix_close(multiply(q, u), ((0, 0),) * 4)
+    return q
+
+
+def check_projector_span(gram):
+    """The Gram of the four projectors has eigenvalues 2 and 2/3 (triple)."""
+    for i, row in enumerate(gram):
+        for j, entry in enumerate(row):
+            close(abs(entry) ** 2, 1 if i == j else 1 / 3)
+
+
+def check_rounding(points, data, rng, regular=False):
+    _, normals, heights, radius = data
+    frame = tuple(spinor(x) for x in points)
+    q = kernel_projection(frame)
+    gram = tuple(tuple(inner(x, y) for y in frame) for x in frame)
+    if regular:
+        check_projector_span(gram)
+        check_projector_span(scaled(2, q))
+        matrix_close(scaled(2, q), minus_matrix(scaled(2, tensor(I, I)), gram))
+    # Test both a rank-one slack and a generally rank-two slack.
+    slacks = [scaled(.5, q)]
+    for rank in (1, 2):
+        m = tuple(tuple(complex(rng.gauss(0, 1), rng.gauss(0, 1))
+                        for _ in range(rank)) for _ in range(4))
+        b = multiply(q, m)
+        s = multiply(b, adjoint(b))
+        slacks.append(scaled(1 / trace(s), s))
+
+    signed, factors, clipped = [], [], []
+    for i, (n, h) in enumerate(zip(normals, heights)):
+        altitude = h - dot(n, points[i])
+        signed.append(h / altitude)
+        ratio = (1 - h) / altitude
+        factors.append(ratio * (sqrt(ratio) + sqrt(1 + ratio)) ** 2)
+        psi = spinor(tuple(-x for x in n))
+        v = tuple(sqrt(2 / (1 - h)) * inner(x, psi) for x in frame)
+        for j, value in enumerate(v):
+            close(abs(value), sqrt(1 + 1 / ratio) if i == j else 1)
+        z = tuple(value / abs(value) for value in v)
+        clipped.append(z)
+    close(sum(signed), 1)
+    close(sum((1 - h) / (h - dot(n, x)) for h, n, x in
+              zip(heights, normals, points)) * radius, 1 - radius)
+    boundary = 1 - sqrt(3) / 2
+    bound = 1 / sum(factors)
+    if bound > boundary + TOL:
+        raise AssertionError("Face bound exceeds the universal weight")
+    for k, s in enumerate(slacks):
+        close(trace(s), 1)
+        matrix_close(multiply(s, gram), ((0,) * 4,) * 4)
+        costs = []
+        for i, z in enumerate(clipped):
+            cost = inner(z, tuple(dot(row, z) for row in s))
+            close(cost, s[i][i] / factors[i])
+            costs.append(cost.real)
+            if regular and k == 0:
+                close(cost, boundary)
+        close(dot(costs, factors) * bound, bound)
+        if min(costs) > bound + TOL:
+            raise AssertionError("Cheapest clipping exceeded the weighted mean")
+    return min(signed) < -TOL
+
+
 def main():
     rng = Random(20261203)
     check_slice_and_threshold()
@@ -204,11 +281,23 @@ def main():
     check_support_and_readout(rng)
     print("PASS: attained support in 52 directions and local measurement blocks")
     tetrahedron = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
-    verify_frame(tuple(unit(v) for v in tetrahedron))
-    for _ in range(48):
-        verify_frame(tuple(unit(tuple(rng.gauss(0, 1) for _ in range(3)))
-                           for _ in range(4)))
-    print("PASS: enumerated phase mixtures for 49 four-path qubit frames")
+    regular = tuple(unit(v) for v in tetrahedron)
+    frames = [regular] + [tuple(unit(tuple(rng.gauss(0, 1) for _ in range(3)))
+                                for _ in range(4)) for _ in range(48)]
+    outside = 0
+    for i, points in enumerate(frames):
+        data = face_data(points)
+        verify_sampler(points, data)
+        outside += check_rounding(points, data, rng, regular=(i == 0))
+    if not 0 < outside < len(frames) - 1:
+        raise AssertionError("Need both interior and exterior origin examples")
+    poles = ((0, 0, 1), (0, 0, -1))
+    equator = ((1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0))
+    verify_sampler(equator, ((.5, .5), poles, (0, 0), 0))
+    verify_sampler((poles[0],) * 4, ((.5, .5), poles, (1, -1), 0))
+    print("PASS: enumerated phase mixtures for 49 frames and 2 degenerate cases")
+    print(f"PASS: inward clipping on 49 frames ({outside} exterior), 3 slacks each")
+    print("PASS: regular equality and both spanning projector families")
 
 
 if __name__ == "__main__":

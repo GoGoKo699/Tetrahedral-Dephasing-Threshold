@@ -14,6 +14,7 @@ The [30-milestone map](MILESTONES.md) develops the full argument. The bridge bel
 | Identifying classical phase mixtures, M07–M09 and M15–M16 | [§4.1.1, Definition 4.2](https://jhwatrous.github.io/TQI.4.pdf#page=2), [§4.1.3, Propositions 4.17–4.18 and Theorem 4.19](https://jhwatrous.github.io/TQI.4.pdf#page=19) | A mixed-unitary channel is a convex mixture of unitary conjugations. For a Schur channel, every Kraus representation uses diagonal operators. A positive semidefinite Schur matrix with unit diagonal defines a channel. |
 | Building the binary witness, M10–M11 and M25–M26 | [§2.3.1](https://jhwatrous.github.io/TQI.2.pdf#page=43), [§3.1.1, Theorems 3.4 and 3.7](https://jhwatrous.github.io/TQI.3.pdf#page=5) | The Holevo–Helstrom theorem converts a spectral projector into a binary discrimination test. The convex-set form connects separating measurements and nearest alternatives. |
 | Matching the channel-distance bound, M12 and M27 | [§3.3.2](https://jhwatrous.github.io/TQI.3.pdf#page=43), [§3.3.3, Theorem 3.52](https://jhwatrous.github.io/TQI.3.pdf#page=54) | The completely bounded trace norm includes an untouched reference. Compare a lower bound from one explicit input with an upper bound valid for every input and reference. |
+| Bounding every four-path test, M09 and M29–M30 | [§1.2.3, Theorem 1.18 and Proposition 1.19](https://jhwatrous.github.io/TQI.1.pdf#page=53) | Slater’s theorem turns a strict feasibility check into a matching dual optimum. Complementary slackness places optimal Gram vectors in the kernel of a positive matrix. |
 | Interpreting repeated data, M28 | [§§5.1.1–5.1.2](https://jhwatrous.github.io/TQI.5.pdf), [§5.2.3, Theorem 5.35](https://jhwatrous.github.io/TQI.5.pdf#page=31) | Relative entropy controls distinguishability under classical and quantum processing. In the project it bounds what the retained measurement records can reveal from fresh bath preparations. |
 
 ## Translate the notation
@@ -42,4 +43,24 @@ At $`r=1`$, the test accepts every ideal shot, while the best phase simulator ac
 
 For this ray, the measured probability gap above the boundary is $`(r-\sqrt3/2)/2`$. Twice that gap is a lower bound on the unhalved diamond norm. The upper bound uses the very same controlled interaction with the boundary bath state substituted. The trace norm between the two bath states is $`r-\sqrt3/2`$, and applying a joint quantum channel followed by a partial trace cannot increase that difference. The argument holds even if the path input has an untouched reference. Thus the product-state experiment achieves the full distance to the phase class for this ray, and the nearest-point argument in the science gives the corresponding result for general orientations. [Distance proof](../science/witness.md).
 
-Finite data require accounting for calibration and sampling before claiming a positive separation. The general four-path problem also allows correlation matrices outside the controlled-Pauli slice. These extensions have their own scopes and statements. [Finite data](../science/finite_data.md) · [General four-path problem](../science/universal.md).
+[Finite data](../science/finite_data.md) require calibration and sampling allowances before claiming a positive separation.
+
+## The dual test for four paths
+
+The balanced example still leaves a question. Could a less symmetric bath require more complete dephasing? A support test assigns the score $`\mathrm{Tr}(HX)`$ to a four-path correlation matrix $`X`$. Take $`H`$ Hermitian with zero diagonal so that mixing with complete dephasing simply multiplies the score by the visibility.
+
+In [Watrous §1.2.3](https://jhwatrous.github.io/TQI.1.pdf#page=53), take the constraint map to keep just the diagonal, with prescribed output $`I_4`$, and the objective matrix to be $`H`$. The constraint map is its own adjoint, so only the diagonal $`y`$ of a dual variable matters. The dual slack $`S=\mathrm{Diag}(y)-H`$ must be positive semidefinite. For each feasible $`X`$,
+
+```math
+\sum_i y_i-\mathrm{Tr}(HX)=\mathrm{Tr}(SX)\ge0.
+```
+
+At an optimum the difference vanishes by strong duality. Therefore $`S`$ annihilates the range of $`X`$. On a phase matrix $`zz^\dagger`$, the same difference is $`z^\dagger S z`$. This is the reason to look for a kernel vector that is almost flat.
+
+For the balanced pure bath, write $`C_*=I_4+(A+B+D)/\sqrt3`$. Choose $`H=(C_*-I_4)/4`$ and $`y_i=1/4`$. The matrix $`C_*/2`$ is a projection. Thus $`S=(I_4-C_*/2)/2`$ is positive, $`SC_*=0`$ and the optimum score is one. The slack has diagonal entries $`1/4`$. The inward direction of one regular face gives a kernel vector with moduli $`(\sqrt3,1,1,1)`$ after relabeling. Changing only the first modulus to one costs
+
+```math
+\frac14(\sqrt3-1)^2=1-\frac{\sqrt3}{2}.
+```
+
+The [universal proof](../science/universal.md) compares all four choices for an arbitrary extreme frame, then proves that equality forces the balanced geometry. Clipping controls one score at a time. A simulator needs to reproduce all entries together. The [direct construction](../science/universal.md#a-direct-sampler-at-higher-noise) uses outward normals and random phases for that task at a guaranteed weight of $`1/4`$.

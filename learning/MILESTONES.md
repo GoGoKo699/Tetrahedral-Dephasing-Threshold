@@ -2,7 +2,7 @@
 
 The two path qubits control ordered rotations of a hidden bath. This map develops the tools to ask whether a random classical phase can reproduce the resulting channel and to measure the deviation when it cannot.
 
-The **12 background milestones** connect the physical setup to channel discrimination. The **18 narrative milestones** develop the exact phase body, its attainable threshold and the local witness, then connect them to finite data and general four-path channels. Read the [Watrous bridge](WATROUS_BRIDGE.md) alongside the relevant milestones and use the linked scientific pages for exact statements.
+The **12 background milestones** connect the physical setup to channel discrimination. The **18 narrative milestones** develop the exact phase body, its attainable threshold and the local witness, then connect them to finite data, the exact universal dephasing weight and the uniqueness of the worst case. Read the [Watrous bridge](WATROUS_BRIDGE.md) alongside the relevant milestones and use the linked scientific pages for exact statements.
 
 | Phase | Milestones | Connection established |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ The **12 background milestones** connect the physical setup to channel discrimin
 | Background | [M08](#m08-a-phase-ensemble)–[M12](#m12-the-complete-test) | How a phase model leads to an operational discrimination test |
 | Narrative | [M13](#m13-the-controlled-pauli-gram)–[M21](#m21-from-directional-support-to-membership) | How ordered pulses and symmetry determine the simulable body |
 | Narrative | [M22](#m22-the-tetrahedral-threshold)–[M24](#m24-additive-phases-in-the-two-windows) | How to attain the tetrahedral boundary and compare classical phase models |
-| Narrative | [M25](#m25-the-separating-normal-and-probe)–[M30](#m30-the-complete-scientific-account) | How to measure the gap, account for uncertainty and state the scope |
+| Narrative | [M25](#m25-the-separating-normal-and-probe)–[M30](#m30-the-complete-scientific-account) | How to certify the gap, pass to general channels and identify the worst case |
 
 ## Phase I · Background and preliminaries
 
@@ -354,24 +354,24 @@ The **12 background milestones** connect the physical setup to channel discrimin
 
 ### M29 Moving beyond the controlled-Pauli slice
 
-**Central question.** Which assertions concern all four-path Schur channels, and which use the special bath construction?
+**Central question.** How can one bound the noise required by every four-path Schur channel without knowing its bath?
 
-**Understanding target.** Compare the full positive unit-diagonal correlation-matrix set and the full phase hull with their controlled-Pauli sections. Distinguish the proved inradius of the slice from bounds and tests for universal admixture of complete dephasing.
+**Understanding target.** Compare a linear test on the correlation matrices and on phase vectors. Explain how complementary slackness and extremality reduce the problem to a Bloch tetrahedron. Use an inward normal to get three unit coordinates, clip the fourth and see why the inradius bound yields the universal weight $`1-\sqrt3/2`$.
 
 **Prerequisites.** [M07](#m07-schur-channels), [M08](#m08-a-phase-ensemble), [M15](#m15-a-twirl-that-preserves-phase-simulators), [M21](#m21-from-directional-support-to-membership), [M23](#m23-constructing-a-boundary-simulator).
 
-**Conceptual connection.** Leaving the slice removes the symmetry reduction. Its sharp example remains a benchmark for the larger convex-geometry question.
+**Conceptual connection.** The three equal face projections leave only one coordinate to change. The four possible changes control every support direction even when the origin is outside the tetrahedron.
 
-**Canonical sources.** [General four-path channels](../science/universal.md) · [Phase geometry](../science/phase_geometry.md).
+**Canonical sources.** [Duality bridge](WATROUS_BRIDGE.md#the-dual-test-for-four-paths) · [Support test](../science/universal.md#from-a-channel-to-a-support-test) · [Clipping](../science/universal.md#clip-one-coordinate) · [Four face distances](../science/universal.md#control-the-four-face-distances).
 
 ### M30 The complete scientific account
 
-**Central question.** How do the simulator, the separating measurement, and the proof of optimality fit together?
+**Central question.** Why does the balanced experiment attain the unique worst case, and which operations can a simulator perform explicitly?
 
-**Understanding target.** Explain the chain from controlled bath interactions to the phase hull, its exact support, a feasible simulator, and a matching operational distance. State the model and distinguish the two classical comparison classes, the finite-data assumptions, and the scope of the general four-path analysis.
+**Understanding target.** Recover the lower bound from the balanced channel. Explain how equality forces regular rays and why their complementary projectors determine a unique maximizing matrix even among mixtures. Distinguish the sharp four-setting example, the direct general sampler at weight $`1/4`$ and the sharper general existence theorem. Identify which readout and shot guarantees require the controlled-pulse model.
 
 **Prerequisites.** [M23](#m23-constructing-a-boundary-simulator), [M24](#m24-additive-phases-in-the-two-windows), [M27](#m27-matching-the-diamond-upper-bound), [M28](#m28-finite-data-and-calibrated-errors), [M29](#m29-moving-beyond-the-controlled-pauli-slice).
 
-**Conceptual connection.** The closing account connects the preparation and readout to the geometric theorem while preserving the assumptions behind each guarantee.
+**Conceptual connection.** One hidden qubit suffices to realize the largest possible robustness against complete dephasing. Its local witness supplies an operational test of the boundary.
 
-**Canonical sources.** [Channel model](../science/model.md) · [Phase geometry](../science/phase_geometry.md) · [Operational witness](../science/witness.md) · [Finite data and calibration](../science/finite_data.md) · [General four-path channels](../science/universal.md).
+**Canonical sources.** [Channel model](../science/model.md) · [Phase geometry](../science/phase_geometry.md) · [Operational witness](../science/witness.md) · [Finite data and calibration](../science/finite_data.md) · [All equality cases](../science/universal.md#sharpness-and-all-equality-cases) · [Direct sampler](../science/universal.md#a-direct-sampler-at-higher-noise).
