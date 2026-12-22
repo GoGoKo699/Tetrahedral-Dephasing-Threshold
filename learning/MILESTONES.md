@@ -284,13 +284,13 @@ The **12 background milestones** connect the physical setup to channel discrimin
 
 **Central question.** Which phases explicitly realize the channel at the balanced threshold?
 
-**Understanding target.** Apply the four-element monomial twirl to $`z=(1,i,i,i)`$ to obtain a four-phase mixture at the boundary. Mix with complete dephasing to reach lower polarization on the same ray.
+**Understanding target.** Apply the four-element monomial twirl to $`z=(1,i,i,i)`$ to obtain a four-phase mixture at the boundary. Mix with complete dephasing to reach lower polarization on the same ray. For the regular tetrahedron use the two overlap moments to find all phases saturating the boundary score. Explain why invertibility fixes the weights.
 
 **Prerequisites.** [M15](#m15-a-twirl-that-preserves-phase-simulators), [M18](#m18-choosing-three-relative-phases), [M22](#m22-the-tetrahedral-threshold).
 
 **Conceptual connection.** This construction makes the threshold attainable and gives explicit classical channel operations.
 
-**Canonical sources.** [Phase geometry](../science/phase_geometry.md).
+**Canonical sources.** [Phase geometry](../science/phase_geometry.md) · [Uniqueness of the mixture](../science/boundary.md).
 
 ### M24 Additive phases in the two windows
 
@@ -372,6 +372,6 @@ The **12 background milestones** connect the physical setup to channel discrimin
 
 **Prerequisites.** [M23](#m23-constructing-a-boundary-simulator), [M24](#m24-additive-phases-in-the-two-windows), [M27](#m27-matching-the-diamond-upper-bound), [M28](#m28-finite-data-and-calibrated-errors), [M29](#m29-moving-beyond-the-controlled-pauli-slice).
 
-**Conceptual connection.** One hidden qubit suffices to realize the largest possible robustness against complete dephasing. Its local witness supplies an operational test of the boundary.
+**Conceptual connection.** One hidden qubit suffices to realize the largest possible robustness against complete dephasing. Its local witness supplies an operational test of the boundary. With access to a physical record, use the [four-signal reduction](../science/boundary.md) to explain why the receiver needs two bits even if the two bath holders exchange more messages.
 
 **Canonical sources.** [Channel model](../science/model.md) · [Phase geometry](../science/phase_geometry.md) · [Operational witness](../science/witness.md) · [Finite data and calibration](../science/finite_data.md) · [All equality cases](../science/universal.md#sharpness-and-all-equality-cases) · [Direct sampler](../science/universal.md#a-direct-sampler-at-higher-noise).

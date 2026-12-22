@@ -16,6 +16,12 @@ Two path qubits and one hidden bath qubit realize the worst case. The paths cont
 | How large is the separation in the pulse model? | The [unhalved diamond distance](science/witness.md) equals the Euclidean distance from the polarization to the classical body. |
 | How much data does certification take? | For small diamond gap $`\epsilon`$ and error probability $`\delta`$, the [minimax shot count](science/finite_data.md) has order $`\epsilon^{-2}\log(1/\delta)`$ with fresh baths and calibrated pulses. |
 
+## Which phases can a bath reveal?
+
+At the regular tetrahedral threshold, **every simulator uses the same four phase settings with equal weights**, up to global phase and splitting a setting into repeated outcomes. The [uniqueness proof](science/boundary.md) turns exact recovery into perfect discrimination of four orthogonal bath signals. Whenever recovery is possible, two classical bits to the system receiver are necessary and sufficient.
+
+[Tetrahedral Environment Erasure](https://github.com/GoGoKo699/Tetrahedral-Environment-Erasure) studies what it costs to read this record when two observers hold separate fragments. For the [split realization](https://github.com/GoGoKo699/Tetrahedral-Environment-Erasure/blob/9d0ecf08beb4b6d8d5594155d53ed6dc32e4e237/science/split-records.md), four messages between them suffice with a shared qubit pair whose larger Schmidt probability is about 0.746208. Neither one-way order works there. Whether 0.75 suffices with interaction remains open.
+
 ## Read the science
 
 For the sharp guarantee, go to [the four-path proof](science/universal.md). For the experiment, start with the [controlled-pulse model](science/model.md), then follow the [phase geometry](science/phase_geometry.md), [local readout](science/witness.md) and [finite-data analysis](science/finite_data.md). [Related work](references/RELATED_WORK.md) places the worst-case question alongside earlier tetrahedral examples, fixed tests and phase-mixture criteria.
