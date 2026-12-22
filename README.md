@@ -20,7 +20,7 @@ Two path qubits and one hidden bath qubit realize the worst case. The paths cont
 
 At the regular tetrahedral threshold, **every simulator uses the same four phase settings with equal weights**, up to global phase and splitting a setting into repeated outcomes. The [uniqueness proof](science/boundary.md) turns exact recovery into perfect discrimination of four orthogonal bath signals. Whenever recovery is possible, two classical bits to the system receiver are necessary and sufficient.
 
-[Tetrahedral Environment Erasure](https://github.com/GoGoKo699/Tetrahedral-Environment-Erasure) studies what it costs to read this record when two observers hold separate fragments. For the [split realization](https://github.com/GoGoKo699/Tetrahedral-Environment-Erasure/blob/main/science/split-records.md), four messages between them suffice with a shared qubit pair whose larger Schmidt probability is about 0.746208. Neither one-way order works there. Whether 0.75 suffices with interaction remains open.
+[Tetrahedral Environment Erasure](https://github.com/GoGoKo699/Tetrahedral-Environment-Erasure) studies what it costs to read this record when two observers hold separate fragments. For the [split realization](https://github.com/GoGoKo699/Tetrahedral-Environment-Erasure/blob/fc71ed5e9744184743b7bf204e441a63a71f7c5f/science/split-records.md), four messages between them suffice with a shared qubit pair whose larger Schmidt probability is about 0.746208. Neither one-way order works there. Whether 0.75 suffices with interaction remains open.
 
 ## Read the science
 
