@@ -64,3 +64,9 @@ For the balanced pure bath, write $`C_*=I_4+(A+B+D)/\sqrt3`$. Choose $`H=(C_*-I_
 ```
 
 The [universal proof](../science/universal.md) compares all four choices for an arbitrary extreme frame, then proves that equality forces the balanced geometry. Clipping controls one score at a time. A simulator needs to reproduce all entries together. The [direct construction](../science/universal.md#a-direct-sampler-at-higher-noise) uses outward normals and random phases for that task at a guaranteed weight of $`1/4`$.
+
+## From the four settings to a measurement
+
+Use [Watrous §§2.2.2 and 2.3.1](https://jhwatrous.github.io/TQI.2.pdf) to pass from a measurement effect to a channel branch. Work through [the boundary factorization](../science/boundary.md) with marker columns $`M=WZ/2`$. A bra $`w_k^\dagger`$ on the bath returns row $`k`$ of $`Z/2`$. Each entry has modulus one half, so the outcome probability is one quarter for every input. The receiver multiplies by the conjugate phases.
+
+Now try combining two different rows into one classical outcome. Exact correction would make the corrected Choi operator a multiple of the rank-one Choi operator of the identity. Every corrected Kraus operator would therefore be scalar. Since both rows give invertible diagonal operators, the same nonzero correction Kraus operator could undo both only if the rows were proportional. Invertibility of $`Z`$ rules this out. This explains why keeping the label matters. The project’s equality proof rules out replacing all four rows by a different ensemble.

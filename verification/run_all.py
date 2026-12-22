@@ -5,6 +5,8 @@ from itertools import product
 from math import acos, asin, atan2, cos, isfinite, pi, sin, sqrt
 from random import Random
 
+from check_boundary import check_boundary
+
 
 I = ((1, 0), (0, 1))
 X = ((0, 1), (1, 0))
@@ -276,6 +278,8 @@ def check_rounding(points, data, rng, regular=False):
 
 def main():
     rng = Random(20261203)
+    check_boundary()
+    print("PASS: boundary phases, correction labels and orthogonal bath signals")
     check_slice_and_threshold()
     print("PASS: pulse Grams and explicit four-phase tetrahedral simulator")
     check_support_and_readout(rng)

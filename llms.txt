@@ -17,6 +17,10 @@ Canonical entrypoints:
 - science/universal.md: sharp universal weight, support-test duality,
   inward face normals, equality classification and a direct outward-normal
   sampler with a separate noise guarantee.
+- science/boundary.md gives uniqueness of the four phases at the regular
+  threshold and equivalence of exact recovery to subspace discrimination.
+  Tetrahedral-Environment-Erasure gives the interactive protocols, bounds
+  and open 3/4 case for the split realization.
 - references/RELATED_WORK.md: closest earlier results and attribution.
 - verification/README.md: run commands and the extent of the checks.
 - verification/run_all.py: standard-library finite checks.
